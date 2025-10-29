@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------- Genesis tokens (light/dark) ---------- */
+:root {
+  --g-bg: #ffffff;
+  --g-bg-muted: #f8fafc;
+  --g-fg: #0f172a;
+  --g-fg-muted: #64748b;
+  --g-border: #e5e7eb;
+  --g-shadow: 0 10px 30px rgba(0,0,0,.06);
+  --g-radius: 1rem;      /* 2xl */
+  --g-radius-lg: .75rem; /* xl  */
+}
+
+.dark {
+  --g-bg: #0b1020;
+  --g-bg-muted: #121829;
+  --g-fg: #e5e7eb;
+  --g-fg-muted: #94a3b8;
+  --g-border: #1f2937;
+  --g-shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+html, body, #root { height: 100%; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(120,120,120,.35); border-radius: 8px; }
+
+/* Focus ring */
+:focus-visible { outline: none; box-shadow: 0 0 0 2px rgb(99 102 241 / .35); }
+
+/* ---------- Genesis utility classes ---------- */
+.g-card {
+  @apply rounded-2xl border shadow-sm;
+  background: var(--g-bg);
+  border-color: var(--g-border);
+  box-shadow: var(--g-shadow);
+}
+
+.g-card-pad { @apply p-4; }
+
+.g-muted { color: var(--g-fg-muted); }
+.g-label { @apply block text-xs font-semibold mb-1; color: var(--g-fg-muted); }
+
+.g-input {
+  @apply w-full rounded-xl border px-3 py-2 text-sm transition bg-transparent;
+  border-color: var(--g-border);
+}
+.g-input:focus-within { box-shadow: 0 0 0 2px rgb(99 102 241 / .25); }
+.g-input-error { @apply border-red-400; }
+.g-error { @apply text-[11px] text-red-500 mt-1; }
+
+/* Buttons */
+.g-btn-primary {
+  @apply inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-sm font-medium
+         text-white bg-indigo-600 hover:bg-indigo-700 active:scale-[.99];
+  box-shadow: var(--g-shadow);
+}
+.g-btn-ghost {
+  @apply inline-flex items-center gap-2 rounded-2xl px-3 py-2 text-sm
+         hover:bg-gray-100 dark:hover:bg-gray-800;
+}
+
+/* Table */
+.g-table { @apply w-full text-sm; }
+.g-th {
+  @apply text-left text-[12px] font-semibold uppercase tracking-wide px-3 py-2;
+  color: var(--g-fg-muted);
+}
+.g-td { @apply px-3 py-2 border-t; border-color: var(--g-border); }
+
+/* App layout panes */
+.g-aside {
+  @apply w-72 shrink-0 h-screen sticky top-0 border-r backdrop-blur;
+  background: color-mix(in oklab, var(--g-bg) 80%, transparent);
+  border-color: var(--g-border);
+}
+.g-main { @apply flex-1 overflow-y-auto p-5 lg:p-8; }
+.g-topbar {
+  @apply sticky top-0 z-10 border-b px-4 lg:px-6 py-3 backdrop-blur;
+  background: color-mix(in oklab, var(--g-bg) 80%, transparent);
+  border-color: var(--g-border);
+}
